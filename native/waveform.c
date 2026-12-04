@@ -16,9 +16,19 @@
 #include <stdlib.h>
 #include <math.h>   /* sqrt */
 
+#ifdef _WIN32
+#  include <io.h>      /* _setmode */
+#  include <fcntl.h>   /* _O_BINARY */
+#endif
+
 int main(int argc, char **argv) {
     int buckets = argc > 1 ? atoi(argv[1]) : 100;
     if (buckets < 1) buckets = 1;
+
+#ifdef _WIN32
+    /* КРИТИЧНО на Windows: stdin в БИНАРНЫЙ режим, иначе 0x1A (Ctrl-Z) обрывает чтение PCM */
+    _setmode(_fileno(stdin), _O_BINARY);
+#endif
 
     int16_t *buf = NULL;
     size_t n = 0, cap = 0, r;
