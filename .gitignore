@@ -1,0 +1,15 @@
+# секреты / локальное
+.env
+*.key
+
+# C
+native/*.o
+native/waveform
+native/waveform.exe
+
+# RN
+frontend/node_modules/
+frontend/android/build/
+frontend/windows/.vs/
+frontend/windows/Debug/
+frontend/windows/Release/

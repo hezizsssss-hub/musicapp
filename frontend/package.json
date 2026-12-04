@@ -1,0 +1,17 @@
+{
+  "name": "musicapp",
+  "version": "0.1.0",
+  "private": true,
+  "_note": "JSON не поддерживает комментарии. См. README.md. Реально используй `npx @react-native-community/cli init`, затем добавь зависимости ниже.",
+  "dependencies": {
+    "react": "*",
+    "react-native": "*",
+    "react-native-windows": "*",
+    "react-native-track-player": "*"
+  },
+  "scripts": {
+    "android": "react-native run-android",
+    "windows": "react-native run-windows",
+    "start": "react-native start"
+  }
+}
