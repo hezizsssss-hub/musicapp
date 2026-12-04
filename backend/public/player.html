@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!--
+  ТЕСТОВЫЙ МИНИМАЛЬНЫЙ ПЛЕЕР (для проверки backend, НЕ финальный native RN).
+  ЧТО РЕДАКТИРОВАТЬ: адрес backend, экраны; для app-only переноси логику в React Native + react-native-track-player.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test player</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; padding: 24px; background: #fff; color: #171717; }
+    .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; max-width: 480px; }
+    button { padding: 8px 14px; border: 0; border-radius: 10px; background: #b45f06; color: #fff; cursor: pointer; }
+    #wave { display: block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>My Music — test player</h1>
+  <div class="card">
+    <p id="meta">loading…</p>
+    <audio id="a" controls src="/api/stream/1"></audio>
+    <canvas id="wave" width="440" height="60"></canvas>
+  </div>
+
+  <script>
+    // 1) список треков из Laravel API
+    fetch('/api/tracks').then(r => r.json()).then(j => {
+      const list = j.data ?? j;
+      const t = list[0];
+      document.getElementById('meta').textContent = `${t.title} — ${t.artist} (${t.duration ?? '?'}s)`;
+      document.getElementById('a').src = `/api/stream/${t.id}`;
+      drawWave(t.waveform || []);   // waveform из C `waveform` (если сохранён)
+    });
+
+    // 2) рисуем waveform из C-CLI (если есть)
+    function drawWave(w) {
+      const c = document.getElementById('wave'), x = c.getContext('2d');
+      x.clearRect(0, 0, c.width, c.height);
+      if (!w.length) return;
+      const bw = c.width / w.length;
+      x.fillStyle = '#b45f06';
+      w.forEach((v, i) => { const h = v * c.height; x.fillRect(i * bw, (c.height - h) / 2, bw - 1, h); });
+    }
+  </script>
+</body>
+</html>
